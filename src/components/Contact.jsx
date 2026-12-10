@@ -10,7 +10,7 @@ export function Volunteering() {
       <ul className="vol-grid" data-reveal>
         {volunteering.map((v, i) => (
           <li key={v.role + v.org} className="card vol">
-            <span className="mono muted small">volunteer_{String(i + 1).padStart(3, '0')} · {v.when}</span>
+            <span className="muted small"><span className="mono tech-only">volunteer_{String(i + 1).padStart(3, '0')} · </span><span className="vol-when">{v.when}</span></span>
             <strong>{v.role}</strong>
             <span className="kicker">{v.org}</span>
             <p>{v.text}</p>

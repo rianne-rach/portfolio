@@ -14,7 +14,7 @@ const CODE = [
   [['k', '  "stack"'], ['p', ': ['], ['s', '"Python"'], ['p', ', '], ['s', '"C"'], ['p', ', '], ['s', '"JS"'], ['p', ', '], ['s', '"React"'], ['p', '],']],
   [['k', '  "gpa"'], ['p', ': '], ['n', profile.gpa], ['p', ',']],
   [['k', '  "repertoire"'], ['p', ': '], ['n', String(repertoire.length)], ['p', ',']],
-  [['k', '  "ensembles"'], ['p', ': '], ['n', String(ensembles.length)], ['p', ',']],
+  [['k', '  "ensembles"'], ['p', ': '], ['n', String(ensembles.filter((e) => !e.past).length)], ['p', ',']],
   [['k', '  "available"'], ['p', ': '], ['b', 'true']],
   [['p', '}']],
 ]
@@ -65,9 +65,8 @@ function ProgramCard() {
   const pieces = repertoire.slice(0, 4)
   return (
     <figure className="card program-card">
-      <p className="program-eyebrow">Grand Valley State University · Department of Music, Theatre &amp; Dance</p>
-      <h3 className="program-title">Studio Program</h3>
-      <p className="program-sub">{profile.name}, <em>voice</em></p>
+      <h3 className="program-title">{profile.name}</h3>
+      <p className="program-sub">voice</p>
       <ol className="program-list">
         {pieces.map((p) => (
           <li key={p.title}>
@@ -77,7 +76,6 @@ function ProgramCard() {
           </li>
         ))}
       </ol>
-      <p className="program-foot">Program subject to change · Please silence your phones</p>
     </figure>
   )
 }

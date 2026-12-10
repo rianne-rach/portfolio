@@ -385,3 +385,83 @@ a.ensemble:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift) }
   .program-card { padding: 28px 20px 22px }
   .code { font-size: 12.5px; min-height: 0 }
 }
+
+/* Ensemble dates */
+.ens-top { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.ens-when { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap }
+.ens-when.live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--green); vertical-align: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent) }
+.ensemble.past { opacity: .82 }
+.ensembles { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+
+/* ============================================================
+   Musician mode. The Engineer / Musician switch sets data-lens on <html>.
+   The page becomes a concert program: parchment (or velvet in dark mode),
+   serif type, engraved card frames, movements instead of section numbers.
+   The phone of apps keeps its techy look on purpose.
+   ============================================================ */
+.music-only { display: none }
+:root[data-lens='score'] .tech-only { display: none }
+:root[data-lens='score'] .music-only { display: inline }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .65s; animation-timing-function: cubic-bezier(.4, 0, .2, 1) }
+
+:root[data-lens='score'] {
+  --bg: #f6efe3; --card: #fffaf1; --card-2: #fbf4e8; --ink: #2b1f24; --muted: #7c6962;
+  --line: rgb(110 80 60 / .2); --fill: rgb(120 90 60 / .09);
+  --accent: #c2336a; --accent-2: #a8834a; --rose: #c2336a; --gold: #a8834a;
+  --shadow: 0 1px 0 rgb(90 60 40 / .05), 0 12px 32px rgb(90 60 40 / .08);
+  --shadow-lift: 0 2px 4px rgb(90 60 40 / .08), 0 20px 44px rgb(90 60 40 / .14);
+  --r: 12px;
+  --book: 'EB Garamond', 'Iowan Old Style', 'Palatino', Georgia, serif;
+}
+:root[data-lens='score'][data-theme='dark'] {
+  --bg: #140c10; --card: #1e1418; --card-2: #251a1f; --ink: #f2e7e1; --muted: #ab958e;
+  --line: rgb(230 200 180 / .15); --fill: rgb(230 200 180 / .07);
+  --accent: #ff7aa6; --accent-2: #d9b57a; --rose: #ff7aa6; --gold: #d9b57a;
+  --shadow: 0 1px 0 rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .45);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / .5), 0 20px 44px rgb(0 0 0 / .55);
+}
+:root[data-lens='score'] body {
+  font: 19px/1.6 var(--book);
+  background-image: radial-gradient(rgb(120 90 60 / .05) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+:root[data-lens='score'] h1, :root[data-lens='score'] h2, :root[data-lens='score'] h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em }
+:root[data-lens='score'] .hero-name { font-weight: 400; letter-spacing: -.025em; font-size: clamp(60px, 10.5vw, 128px); line-height: .9 }
+:root[data-lens='score'] .hero-tag { font-weight: 400; font-size: clamp(21px, 2.2vw, 25px) }
+:root[data-lens='score'] .eyebrow { font: italic 20px var(--serif); letter-spacing: .01em }
+:root[data-lens='score'] .section-head h2 { font-size: clamp(48px, 7.4vw, 88px); letter-spacing: -.02em }
+:root[data-lens='score'] .section-head h2 .serif { color: var(--accent) }
+:root[data-lens='score'] .kicker { font: italic 19px var(--serif); text-transform: none; letter-spacing: 0 }
+:root[data-lens='score'] .section-lede { font-size: 21px }
+/* A short staff under each heading, and a fleuron between movements. */
+:root[data-lens='score'] .section-head::after { content: ''; display: block; width: 132px; height: 25px; margin-top: 20px;
+  background: repeating-linear-gradient(to bottom, var(--accent-2) 0 1px, transparent 1px 6px); opacity: .7 }
+:root[data-lens='score'] main .section::before { content: '❦'; display: block; margin-bottom: 44px; text-align: center; font: 26px var(--serif); color: var(--accent-2) }
+:root[data-lens='score'] .mono { font-family: var(--serif); font-style: italic; letter-spacing: 0 }
+:root[data-lens='score'] .phone, :root[data-lens='score'] .phone .mono { font-family: var(--sans); font-style: normal }
+:root[data-lens='score'] .card { box-shadow: var(--shadow), inset 0 0 0 5px var(--card), inset 0 0 0 6px var(--line); border-color: var(--line) }
+:root[data-lens='score'] .program-card { box-shadow: var(--shadow-lift) }
+:root[data-lens='score'] .btn { font-family: var(--book); font-variant-caps: all-small-caps; letter-spacing: .08em; font-size: 19px; font-weight: 500 }
+:root[data-lens='score'] .btn.primary { box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent) }
+:root[data-lens='score'] .chip { background: transparent; border: 1px solid var(--line); font: italic 16px var(--serif); padding: 2px 12px }
+:root[data-lens='score'] .chip.alt { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent) }
+:root[data-lens='score'] .pill { background: none; border: 1px solid color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent); font: italic 15px var(--serif) }
+:root[data-lens='score'] .top-links a { font: italic 19px var(--serif) }
+:root[data-lens='score'] .monogram { font-family: var(--serif); font-weight: 400; font-size: 26px }
+:root[data-lens='score'] .w-label { font: italic 17px var(--serif); text-transform: none; letter-spacing: 0; color: var(--accent-2) }
+:root[data-lens='score'] .w-value { font: 400 56px/1 var(--serif); letter-spacing: -.02em }
+:root[data-lens='score'] .widget.rose .w-value, :root[data-lens='score'] .widget.blue .w-value { color: var(--accent) }
+:root[data-lens='score'] .job-title strong { font: 400 24px var(--serif) }
+:root[data-lens='score'] .job-body li::marker { content: '♪  '; color: var(--accent-2) }
+:root[data-lens='score'] .feature-copy strong, :root[data-lens='score'] .rep-head h3 { font-family: var(--serif); font-weight: 400 }
+:root[data-lens='score'] .ensemble h3, :root[data-lens='score'] .vol strong { font: 400 26px var(--serif) }
+:root[data-lens='score'] .ens-num .music-only { font-size: 18px; color: var(--accent-2) }
+:root[data-lens='score'] .ens-when { font: italic 15px var(--serif) }
+:root[data-lens='score'] .rep-n .music-only { font-size: 18px; color: var(--accent-2) }
+:root[data-lens='score'] .commit { background: var(--card) }
+:root[data-lens='score'] .contact-card h3 { font-size: 36px }
+:root[data-lens='score'] .avatar { background: linear-gradient(145deg, var(--accent), var(--accent-2)) }
+:root[data-lens='score'] .staff canvas { color: var(--accent-2) }
+:root[data-lens='score'] .staff-notes { font-size: 15px; color: var(--accent-2) }
+.fine { font: italic 34px/1 var(--serif); color: var(--accent) }
+:root[data-lens='score'] .footer { align-items: baseline }

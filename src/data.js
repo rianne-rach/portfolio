@@ -88,66 +88,97 @@ export const experience = [
   },
 ]
 
-// Projects appear as app icons; `glyph` is drawn on the icon.
+// Projects appear as app icons on a phone home screen; `glyph` is drawn on
+// the icon. `kind` groups them: work (PRTS internship), personal, coursework.
 export const projects = [
   {
-    id: 'dacapo', name: 'Da Capo', featured: true, glyph: 'D.C.', colors: ['#ff5c93', '#ff9f0a'],
-    stack: ['React', 'Web Audio', 'three.js'],
-    blurb: 'A music practice app that builds timed practice sessions from your repertoire and an upcoming concert date, with a metronome, progress tracking, and a 3-D goose who lives on the home screen.',
+    id: 'practice', short: 'Practice', name: 'Practice Room', featured: true, kind: 'Personal', glyph: '♪', colors: ['#ff5c93', '#ff9f0a'],
+    stack: ['React', 'Vite', 'Web Audio', 'three.js'],
+    blurb: 'A music practice app (name still to come). Tell it your instrument, pieces, daily minutes and concert date, and it builds a timed practice session every day that shifts from learning to polishing to performance as the date gets closer. It has segment alerts, a metronome, repertoire and progress tracking, and a 3-D goose on the home screen.',
     link: 'https://github.com/rianne-rach/da_capo',
   },
   {
-    id: 'ttr', name: 'Ticket to Ride', glyph: '⇢', colors: ['#30d158', '#0a84ff'], stack: ['Python', 'Graph algorithms'],
+    id: 'portals', short: 'Portals', name: 'PRTS Portals', kind: 'Work · PRTS', glyph: '⌂', colors: ['#5e5ce6', '#0a84ff'],
+    stack: ['React', 'TypeScript', 'Vite', 'SharePoint', 'Microsoft Graph', 'Copilot Studio'],
+    blurb: 'Staff and student portals for the seminary from one codebase: a hero carousel, announcements editors manage in a SharePoint list, an Outlook calendar through Microsoft Graph, and a floating "Ask PRTS" AI agent.',
+  },
+  {
+    id: 'dashboard', short: 'Dashboard', name: 'Exec Dashboard', kind: 'Work · PRTS', glyph: '▦', colors: ['#30d158', '#0a84ff'], stack: ['Data integration', 'REST APIs'],
+    blurb: "A dashboard for executive leadership that consolidates data from the seminary's core software systems into one view.",
+  },
+  {
+    id: 'adriaan', short: 'Adriaan', name: 'Ask Adriaan', kind: 'Work · PRTS', glyph: '?', colors: ['#bf5af2', '#ff5c93'], stack: ['Copilot Studio', 'Web Chat', 'HTML'],
+    blurb: "An AI assistant that answers students' questions from the PRTS Student Handbook.",
+  },
+  {
+    id: 'handbook', short: 'Handbook', name: 'Ask the Handbook', kind: 'Work · PRTS', glyph: '❡', colors: ['#ff9f0a', '#ff375f'], stack: ['Copilot Studio', 'HTML'],
+    blurb: 'An AI assistant that lets staff and faculty ask questions of the Employee Handbook.',
+  },
+  {
+    id: 'student', short: 'Student AI', name: 'Student Assistant', kind: 'Work · PRTS', glyph: '✎', colors: ['#64d2ff', '#5e5ce6'], stack: ['Copilot Studio', 'Bot Framework Web Chat'],
+    blurb: 'A student handbook chatbot built on Microsoft Copilot Studio and Web Chat, hosted on GitHub Pages.',
+  },
+  {
+    id: 'staff', short: 'Staff AI', name: 'Staff Assistant', kind: 'Work · PRTS', glyph: '✦', colors: ['#0a84ff', '#30d158'], stack: ['Copilot Studio', 'HTML'],
+    blurb: 'An AI assistant for staff and faculty at the seminary. I also configured the internal AI agents and trained staff on using them.',
+  },
+  {
+    id: 'ttr', short: 'Ticket Ride', name: 'Ticket to Ride', kind: 'Coursework', glyph: '⇢', colors: ['#30d158', '#0a84ff'], stack: ['Python', 'Graph algorithms'],
     blurb: "A graph-based Ticket to Ride. Dijkstra's algorithm finds the shortest path and a depth-first search finds the longest route; it scored 100% on both test cases.",
   },
   {
-    id: 'claude', name: 'Claude Agent', glyph: '✳', colors: ['#d97757', '#f0b07a'], stack: ['Python', 'Anthropic API'],
+    id: 'claude', short: 'Claude', name: 'Claude Agent', kind: 'Personal', glyph: '✳', colors: ['#d97757', '#f0b07a'], stack: ['Python', 'Anthropic API'],
     blurb: 'An AI chatbot built on the Claude API, exploring prompt engineering, API calls and conversational design.',
   },
   {
-    id: 'chess', name: 'Chess', glyph: '♞', colors: ['#3a3a3c', '#8e8e93'], stack: ['Python'],
+    id: 'chess', name: 'Chess', kind: 'Coursework', glyph: '♞', colors: ['#3a3a3c', '#8e8e93'], stack: ['Python'],
     blurb: 'A working chess game with piece movement rules, turn management and board state tracking.',
   },
   {
-    id: 'auditor', name: 'File System Auditor', glyph: '⌘', colors: ['#5e5ce6', '#64d2ff'], stack: ['Python', 'Linux'],
-    blurb: 'Audits a file system for permissions, sizes and structure: a practical systems tool for Linux.',
+    id: 'auditor', short: 'Auditor', name: 'FS Auditor', kind: 'Coursework', glyph: '⌘', colors: ['#5e5ce6', '#64d2ff'], stack: ['Python', 'Linux'],
+    blurb: 'A file system auditor that checks permissions, sizes and structure: a practical systems tool for Linux.',
   },
   {
-    id: 'shooter', name: 'Space Shooter', glyph: '✦', colors: ['#1c1c3c', '#bf5af2'], stack: ['Python'],
+    id: 'shooter', short: 'Shooter', name: 'Space Shooter', kind: 'Coursework', glyph: '✧', colors: ['#1c1c3c', '#bf5af2'], stack: ['Python'],
     blurb: 'A 2-D arcade game with sprite movement, collision detection and a game loop.',
   },
   {
-    id: 'doom', name: 'Doom Scroll', glyph: '∞', colors: ['#ff375f', '#ff9f0a'], stack: ['Python'],
+    id: 'doom', short: 'Doomscroll', name: 'Doom Scroll', kind: 'Personal', glyph: '∞', colors: ['#ff375f', '#ff9f0a'], stack: ['Python'],
     blurb: 'A tongue-in-cheek social feed simulator about UI flow, data structures and the psychology of infinite scroll.',
   },
   {
-    id: 'poker', name: 'Poker Dice', glyph: '⚄', colors: ['#ff453a', '#ffd60a'], stack: ['Python', 'C'],
+    id: 'poker', name: 'Poker Dice', kind: 'Coursework', glyph: '⚄', colors: ['#ff453a', '#ffd60a'], stack: ['Python', 'C'],
     blurb: 'Simulates poker dice with scoring logic, tracking hand combinations and tallying results.',
   },
   {
-    id: 'lottery', name: 'Lottery Sim', glyph: '%', colors: ['#ffd60a', '#30d158'], stack: ['Python', 'C'],
+    id: 'lottery', short: 'Lottery', name: 'Lottery Sim', kind: 'Coursework', glyph: '%', colors: ['#ffd60a', '#30d158'], stack: ['Python', 'C'],
     blurb: 'A lottery simulation using random number generation to explore probability and loop logic.',
   },
   {
-    id: 'airfare', name: 'Airfare', glyph: '✈', colors: ['#0a84ff', '#64d2ff'], stack: ['Python', 'C'],
+    id: 'airfare', name: 'Airfare', kind: 'Coursework', glyph: '✈', colors: ['#0a84ff', '#64d2ff'], stack: ['Python', 'C'],
     blurb: 'Calculates airfare from user input: an early exercise in input handling, conditionals and formatted output.',
   },
 ]
 
 export const ensembles = [
   {
-    name: 'Calvin Oratorio Society', kind: 'Oratorio · Calvin University', where: 'Grand Rapids, MI', who: 'Dr. Mark Stover, conductor',
-    text: "A large community chorus of Calvin students, alumni and community members. It performs Handel's Messiah every December, a tradition now more than 106 years running.",
-    since: 'Aug 2023 – Present', link: 'https://calvin.edu/academics/school-humanities-arts-and-social-sciences/music/ensembles/oratorio-chorus',
-  },
-  {
-    name: 'Anima Vocal Ensemble', kind: 'Vocal Ensemble · GVSU', where: 'Allendale, MI', who: 'Dr. Charles Norris, conductor',
-    text: "GVSU's vocal ensemble in the Department of Music, Theatre and Dance, singing a broad choral repertoire alongside the University Arts Chorale.",
+    name: 'University Arts Chorale', kind: 'Choir · GVSU', where: 'Grand Valley State University', since: 'Aug 2026 – Present',
+    text: "GVSU's University Arts Chorale in the Department of Music, Theatre and Dance.",
     link: 'https://www.gvsu.edu/mtd/choral-ensembles-42.htm',
   },
   {
-    name: 'Heritage Voices', kind: 'Church Choir', where: 'Weekly rehearsals', who: 'Two concerts a year',
+    name: 'Calvin Oratorio Society', kind: 'Oratorio · Calvin University', where: 'Grand Rapids, MI', who: 'Dr. Mark Stover, conductor', since: 'Aug 2023 – Present',
+    text: "A large community chorus of Calvin students, alumni and community members. It performs Handel's Messiah every December, a tradition now more than 106 years running.",
+    link: 'https://calvin.edu/academics/school-humanities-arts-and-social-sciences/music/ensembles/oratorio-chorus',
+  },
+  {
+    name: 'Heritage Voices', kind: 'Church Choir', where: 'Weekly rehearsals', who: 'Two concerts a year', since: 'Present',
     text: 'A welcoming church choir that draws singers from across the community.',
+  },
+  {
+    name: 'Anima Vocal Ensemble', kind: 'Vocal Ensemble · GVSU', where: 'Grand Valley State University', who: 'Dr. Charles Norris, conductor', since: 'Aug 2025 – Apr 2026', past: true,
+    text: "GVSU's vocal ensemble in the Department of Music, Theatre and Dance, singing a broad choral repertoire alongside the University Arts Chorale.",
+    link: 'https://www.gvsu.edu/mtd/choral-ensembles-42.htm',
   },
 ]
 

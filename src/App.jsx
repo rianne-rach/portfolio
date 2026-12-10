@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Nav, { CommandPalette } from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import { About, Experience, Projects } from './components/Work.jsx'
@@ -14,7 +15,14 @@ const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* storage b
 export default function App() {
   const [theme, setTheme] = useState(() => read('theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
   // "Engineer" or "Musician": tints the accent and swaps the hero card.
-  const [lens, setLens] = useState(() => read('lens', 'code'))
+  const [lens, setLensState] = useState(() => read('lens', 'code'))
+  // Switching between Engineer and Musician restyles the whole page, so
+  // cross-fade it where the browser supports view transitions.
+  const setLens = useCallback((v) => {
+    const apply = () => { document.documentElement.dataset.lens = v; setLensState(v) }
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
+    document.startViewTransition(() => flushSync(apply))
+  }, [])
   const [palette, setPalette] = useState(false)
   useReveal()
 
@@ -35,7 +43,7 @@ export default function App() {
     { group: 'Actions', label: 'Switch light / dark', icon: 'moon', run: toggleTheme },
     { group: 'Actions', label: 'View as engineer', icon: 'grid', run: () => setLens('code') },
     { group: 'Actions', label: 'View as musician', icon: 'music', run: () => setLens('score') },
-  ], [toggleTheme])
+  ], [toggleTheme, setLens])
 
   return (
     <>
@@ -51,7 +59,8 @@ export default function App() {
         <Contact />
       </main>
       <footer className="footer">
-        <span className="mono">~/rachelann · GVSU SWE ’28 · Music minor</span>
+        <span className="tech-only mono">~/rachelann · GVSU SWE ’28 · Music minor</span>
+        <span className="music-only fine">Fine.</span>
         <span className="mono muted">built with React + Vite · deployed on Vercel · press {navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}K</span>
       </footer>
       <CommandPalette open={palette} onClose={() => setPalette(false)} actions={actions} />

@@ -2,10 +2,17 @@ import { useState } from 'react'
 import { Icon, Sheet } from './ui.jsx'
 import { about, experience, profile, projects, repertoire, skills } from '../data.js'
 
+// Each section is also a movement, shown when the site is in Musician mode.
+const MOVEMENTS = { 1: ['I', 'Prelude'], 2: ['II', 'Allegro'], 3: ['III', 'Scherzo'], 4: ['IV', 'Adagio cantabile'], 5: ['V', 'Interlude'], 6: ['VI', 'Coda'] }
+
 export function SectionHead({ id, num, kicker, title, children }) {
+  const [roman, tempo] = MOVEMENTS[num]
   return (
     <div className="section-head" data-reveal>
-      <p className="kicker"><span className="mono">§{num}</span> {kicker}</p>
+      <p className="kicker">
+        <span className="tech-only"><span className="mono">§{num}</span> {kicker}</span>
+        <span className="music-only">{roman}. {tempo} <span className="muted">· {kicker}</span></span>
+      </p>
       <h2 id={id + '-title'}>{title}</h2>
       {children && <p className="section-lede">{children}</p>}
     </div>
@@ -99,7 +106,7 @@ export function Projects() {
         <button className="feature card" onClick={() => setOpen(featured.id)} style={{ '--c1': featured.colors[0], '--c2': featured.colors[1] }}>
           <span className="feature-icon app-icon big"><span>{featured.glyph}</span></span>
           <span className="feature-copy">
-            <span className="kicker">Featured · React</span>
+            <span className="kicker">Featured · in progress</span>
             <strong>{featured.name}</strong>
             <span>{featured.blurb}</span>
           </span>
@@ -110,9 +117,9 @@ export function Projects() {
             <ul className="home-grid">
               {projects.map((p) => (
                 <li key={p.id}>
-                  <button className="app" onClick={() => setOpen(p.id)} style={{ '--c1': p.colors[0], '--c2': p.colors[1] }}>
+                  <button className="app" onClick={() => setOpen(p.id)} aria-label={p.name} style={{ '--c1': p.colors[0], '--c2': p.colors[1] }}>
                     <span className="app-icon"><span>{p.glyph}</span></span>
-                    <span className="app-name">{p.name}</span>
+                    <span className="app-name">{p.short ?? p.name}</span>
                   </button>
                 </li>
               ))}
@@ -126,6 +133,7 @@ export function Projects() {
           <div className="project-sheet" style={{ '--c1': shown.colors[0], '--c2': shown.colors[1] }}>
             <span className="app-icon big"><span>{shown.glyph}</span></span>
             <h3>{shown.name}</h3>
+            <p className="kicker">{shown.kind}</p>
             <div className="chips center">{shown.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
             <p>{shown.blurb}</p>
             {shown.link && <a className="btn primary" href={shown.link} target="_blank" rel="noreferrer"><Icon name="github" />View on GitHub</a>}

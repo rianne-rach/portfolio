@@ -7,7 +7,7 @@ export default function Music() {
   return (
     <section className="section" id="music" aria-labelledby="music-title">
       <SectionHead id="music" num="4" kicker="Music" title={<>Works <span className="serif">studied &amp; performed</span></>}>
-        Three ensembles, a growing repertoire, and a lifetime of lessons.
+        Choirs old and new, a growing repertoire, and a lifetime of lessons.
       </SectionHead>
       <Ensembles />
       <Repertoire />
@@ -23,11 +23,14 @@ function Ensembles() {
       {ensembles.map((e, i) => {
         const Tag = e.link ? 'a' : 'div'
         return (
-          <Tag key={e.name} className="card ensemble" {...(e.link && { href: e.link, target: '_blank', rel: 'noreferrer' })}>
-            <span className="ens-num mono">ensemble_{String(i + 1).padStart(3, '0')}</span>
+          <Tag key={e.name} className={'card ensemble' + (e.past ? ' past' : '')} {...(e.link && { href: e.link, target: '_blank', rel: 'noreferrer' })}>
+            <span className="ens-top">
+              <span className="ens-num"><span className="mono tech-only">ensemble_{String(i + 1).padStart(3, '0')}</span><span className="music-only serif">No. {i + 1}</span></span>
+              <span className={'ens-when' + (e.past ? '' : ' live')}>{e.since}</span>
+            </span>
             <span className="kicker">{e.kind}</span>
             <h3>{e.name}{e.link && <Icon name="arrow" />}</h3>
-            <p className="muted small">{e.where} · {e.who}</p>
+            <p className="muted small">{[e.where, e.who].filter(Boolean).join(' · ')}</p>
             <p>{e.text}</p>
           </Tag>
         )
@@ -71,7 +74,7 @@ function Repertoire() {
           <ul className="rep-list">
             {rows.filter((r) => r.term === term).map((p) => (
               <li key={p.title} className="rep-row">
-                <span className="rep-n mono">{String(p.n).padStart(3, '0')}</span>
+                <span className="rep-n"><span className="mono tech-only">{String(p.n).padStart(3, '0')}</span><span className="music-only serif">{p.n}.</span></span>
                 <span className="rep-main">
                   <span className="rep-title serif" lang={p.lang}>{p.title}{p.added && <span className="badge">New</span>}</span>
                   <span className="rep-by">{p.composer}{p.dates && <span className="muted"> ({p.dates})</span>}{p.credit && <span className="muted"> · {p.credit}</span>}</span>
@@ -101,7 +104,7 @@ function History() {
       <div className="rep-head">
         <div>
           <h3>Music education</h3>
-          <p className="muted small mono">$ git log --graph --all</p>
+          <p className="muted small"><span className="mono tech-only">$ git log --graph --all</span><span className="music-only serif">A lineage of teachers, from the first lesson on</span></p>
         </div>
         <ul className="legend">
           {BRANCHES.map(([b, tone]) => <li key={b} className={tone}><i />{b}</li>)}
@@ -125,7 +128,7 @@ function History() {
                 })}
               </span>
               <button className="commit-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : idx)}>
-                <span className="sha mono">{hash(r.who)}</span>
+                <span className="sha mono tech-only">{hash(r.who)}</span>
                 {head && <span className="ref mono">HEAD → voice</span>}
                 <span className="msg"><strong>{r.who}</strong> <span className="muted">{r.what}</span></span>
                 <span className="when mono">{r.when}</span>
@@ -135,7 +138,7 @@ function History() {
           )
         })}
       </ol>
-      <p className="muted small mono foot">Years of commits. Still compiling.</p>
+      <p className="muted small foot"><span className="mono tech-only">Years of commits. Still compiling.</span><span className="music-only serif">Da capo al fine, and still practicing.</span></p>
     </div>
   )
 }
