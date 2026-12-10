@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { LensContext } from '../lens.js'
 import Staff from './Staff.jsx'
 import { Icon, Segmented, Toggle } from './ui.jsx'
 import { profile, repertoire, ensembles } from '../data.js'
 import { setSound } from '../sound.js'
+import { Link } from '../router.jsx'
 
 // profile.json, as tokens so it can be syntax-coloured while it types out.
 const CODE = [
@@ -14,7 +16,7 @@ const CODE = [
   [['k', '  "stack"'], ['p', ': ['], ['s', '"Python"'], ['p', ', '], ['s', '"C"'], ['p', ', '], ['s', '"JS"'], ['p', ', '], ['s', '"React"'], ['p', '],']],
   [['k', '  "gpa"'], ['p', ': '], ['n', profile.gpa], ['p', ',']],
   [['k', '  "repertoire"'], ['p', ': '], ['n', String(repertoire.length)], ['p', ',']],
-  [['k', '  "ensembles"'], ['p', ': '], ['n', String(ensembles.filter((e) => !e.past).length)], ['p', ',']],
+  [['k', '  "ensembles"'], ['p', ': '], ['n', String(ensembles.length)], ['p', ',']],
   [['k', '  "available"'], ['p', ': '], ['b', 'true']],
   [['p', '}']],
 ]
@@ -80,12 +82,13 @@ function ProgramCard() {
   )
 }
 
-export default function Hero({ lens, setLens }) {
+export default function Hero() {
+  const { lens, setLens } = useContext(LensContext)
   const [sound, setSoundState] = useState(false)
   const toggleSound = (v) => { setSound(v); setSoundState(v) }
 
   return (
-    <header className="hero" id="top">
+    <header className="hero">
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="eyebrow mono">{lens === 'code' ? '// software engineer × classical vocalist' : 'voice · piano · violin'}</p>
@@ -95,7 +98,7 @@ export default function Hero({ lens, setLens }) {
           </h1>
           <p className="hero-tag">{profile.tagline} <span className="muted">{profile.lede}</span></p>
           <div className="hero-actions">
-            <a className="btn primary" href="#projects">See my work</a>
+            <Link className="btn primary" to="/projects">See my work</Link>
             <a className="btn" href={profile.resume} target="_blank" rel="noreferrer"><Icon name="doc" />Résumé</a>
           </div>
           <div className="lens">

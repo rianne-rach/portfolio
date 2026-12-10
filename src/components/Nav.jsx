@@ -1,32 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './ui.jsx'
+import { Link, PAGES, navigate } from '../router.jsx'
 import { profile, projects, repertoire } from '../data.js'
 
-export const SECTIONS = [
-  { id: 'about', label: 'About', icon: 'person' },
-  { id: 'experience', label: 'Work', icon: 'briefcase' },
-  { id: 'projects', label: 'Projects', icon: 'grid' },
-  { id: 'music', label: 'Music', icon: 'music' },
-  { id: 'contact', label: 'Contact', icon: 'mail' },
-]
-
-// Which section is on screen, for the nav highlight.
-function useScrollSpy() {
-  const [active, setActive] = useState('')
-  useEffect(() => {
-    const ids = [...SECTIONS.map((s) => s.id), 'volunteering']
-    const io = new IntersectionObserver((entries) => {
-      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-      if (vis) setActive(vis.target.id === 'volunteering' ? 'music' : vis.target.id)
-    }, { rootMargin: '-40% 0px -55% 0px' })
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
-    return () => io.disconnect()
-  }, [])
-  return active
-}
-
-export default function Nav({ theme, toggleTheme, onSearch }) {
-  const active = useScrollSpy()
+export default function Nav({ path, theme, toggleTheme, onSearch }) {
+  const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
@@ -38,11 +16,14 @@ export default function Nav({ theme, toggleTheme, onSearch }) {
 
   return (
     <>
-      <nav className={'topbar' + (scrolled ? ' scrolled' : '')} aria-label="Sections">
-        <a href="#top" className="monogram" aria-label="Back to top"><span>R</span><span className="serif">E</span></a>
-        <ul className="top-links">
-          {SECTIONS.map((s) => <li key={s.id}><a href={'#' + s.id} className={active === s.id ? 'on' : ''} aria-current={active === s.id ? 'true' : undefined}>{s.label}</a></li>)}
-        </ul>
+      <nav className={'topbar' + (scrolled ? ' scrolled' : '')} aria-label="Site">
+        <div className="top-left">
+          <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open pages menu" aria-expanded={menu}>
+            <span className="burger" aria-hidden="true"><i /><i /><i /></span>
+          </button>
+          <Link to="/" className="monogram" aria-label="Home"><span>R</span><span className="serif">E</span></Link>
+        </div>
+        <span className="page-name">{path !== '/' && PAGES.find((p) => p.path === path)?.label}</span>
         <div className="top-actions">
           <button className="search-btn" onClick={onSearch} aria-label="Search the site">
             <Icon name="search" /><span>Search</span><kbd>{mac ? '⌘' : 'Ctrl'} K</kbd>
@@ -52,29 +33,60 @@ export default function Nav({ theme, toggleTheme, onSearch }) {
           </button>
         </div>
       </nav>
-      <nav className="tabbar" aria-label="Sections">
-        {SECTIONS.map((s) => (
-          <a key={s.id} href={'#' + s.id} className={active === s.id ? 'on' : ''} aria-current={active === s.id ? 'true' : undefined}>
-            <Icon name={s.icon} /><span>{s.label}</span>
-          </a>
-        ))}
-      </nav>
+      <SidePanel open={menu} onClose={() => setMenu(false)} path={path} />
     </>
   )
 }
 
-// ⌘K / Ctrl-K: jump anywhere, or run a quick action.
+// The side panel: every page, slid in from the left.
+function SidePanel({ open, onClose, path }) {
+  const panel = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    panel.current?.focus({ preventScroll: true })
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  return (
+    <div className={'layer drawer-layer' + (open ? ' open' : '')} inert={!open}>
+      <div className="backdrop" onClick={onClose} />
+      <aside ref={panel} className="drawer" role="dialog" aria-modal="true" aria-label="Pages" tabIndex={-1}>
+        <div className="drawer-head">
+          <span className="drawer-name">{profile.first} <span className="serif">{profile.last}</span></span>
+          <button className="icon-btn" onClick={onClose} aria-label="Close menu"><Icon name="close" /></button>
+        </div>
+        <ul className="drawer-list">
+          {PAGES.map((p, i) => (
+            <li key={p.path} style={{ '--i': i }}>
+              <Link to={p.path} onClick={onClose} className={path === p.path ? 'on' : ''} aria-current={path === p.path ? 'page' : undefined}>
+                <Icon name={p.icon} />
+                <span>{p.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="drawer-foot">
+          <Link to="/music" anchor="videos" onClick={onClose} className="drawer-extra"><Icon name="play" />Performance videos</Link>
+          <a className="drawer-extra" href={profile.resume} target="_blank" rel="noreferrer"><Icon name="doc" />Résumé (PDF)</a>
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+// ⌘K / Ctrl-K: jump to any page or item, or run a quick action.
 export function CommandPalette({ open, onClose, actions }) {
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
   const input = useRef(null)
   const items = useMemo(() => [
-    ...SECTIONS.map((s) => ({ group: 'Go to', label: s.label, icon: s.icon, href: '#' + s.id })),
-    { group: 'Go to', label: 'Repertoire', icon: 'music', href: '#repertoire' },
-    { group: 'Go to', label: 'Performance videos', icon: 'play', href: '#videos' },
-    { group: 'Go to', label: 'Volunteering', icon: 'heart', href: '#volunteering' },
-    ...projects.map((p) => ({ group: 'Projects', label: p.name, hint: p.stack.join(' · '), icon: 'grid', href: '#projects' })),
-    ...repertoire.map((p) => ({ group: 'Repertoire', label: p.title, hint: p.composer, icon: 'music', href: '#repertoire' })),
+    ...PAGES.map((p) => ({ group: 'Pages', label: p.label, icon: p.icon, to: p.path })),
+    { group: 'Pages', label: 'Repertoire', icon: 'music', to: '/music', anchor: 'repertoire' },
+    { group: 'Pages', label: 'Performance videos', icon: 'play', to: '/music', anchor: 'videos' },
+    ...projects.map((p) => ({ group: 'Projects', label: p.name, hint: p.stack.join(' · '), icon: 'grid', to: '/projects', anchor: 'p-' + p.id })),
+    ...repertoire.map((p) => ({ group: 'Repertoire', label: p.title, hint: p.composer, icon: 'music', to: '/music', anchor: 'repertoire' })),
     ...actions,
   ], [actions])
   const shown = items.filter((it) => `${it.label} ${it.hint ?? ''} ${it.group}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12)
@@ -89,7 +101,7 @@ export function CommandPalette({ open, onClose, actions }) {
   function run(it) {
     onClose()
     if (it.run) it.run()
-    else if (it.href) setTimeout(() => document.querySelector(it.href)?.scrollIntoView({ behavior: 'smooth' }), 60)
+    else navigate(it.to, it.anchor)
   }
   function onKey(e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(shown.length - 1, s + 1)) }

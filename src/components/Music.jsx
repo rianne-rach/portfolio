@@ -1,18 +1,21 @@
 import { useMemo, useState } from 'react'
 import { Icon, Segmented } from './ui.jsx'
 import { SectionHead } from './Work.jsx'
+import { Link } from '../router.jsx'
 import { ensembles, lessons, repertoire, videos } from '../data.js'
 
 export default function Music() {
   return (
     <section className="section" id="music" aria-labelledby="music-title">
-      <SectionHead id="music" num="4" kicker="Music" title={<>Works <span className="serif">studied &amp; performed</span></>}>
-        Choirs old and new, a growing repertoire, and a lifetime of lessons.
-      </SectionHead>
+      <SectionHead id="music" title={<>Works <span className="serif">studied &amp; performed</span></>} />
+      <Link to="/music" anchor="videos" className="btn jump"><Icon name="play" />Watch performances</Link>
       <Ensembles />
       <Repertoire />
       <History />
-      <Videos />
+      <div className="performances" id="videos">
+        <h2 className="sub-title">Performances</h2>
+        <Videos />
+      </div>
     </section>
   )
 }
@@ -92,7 +95,6 @@ function Repertoire() {
 // Lessons drawn as `git log --graph`, one branch per instrument.
 const BRANCHES = [['piano', 'blue'], ['violin', 'amber'], ['voice', 'rose']]
 const ORDER = [['piano', 0], ['piano', 1], ['violin', 0], ['violin', 1], ['piano', 2], ['piano', 3], ['piano', 4], ['piano', 5], ['piano', 6], ['voice', 0], ['voice', 1], ['voice', 2]]
-const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(7, '0').slice(0, 7)
 
 function History() {
   const [open, setOpen] = useState(null)
@@ -113,7 +115,6 @@ function History() {
       <ol className="graph">
         {rows.map((r, idx) => {
           const isOpen = open === idx
-          const head = idx === rows.length - 1
           return (
             <li key={r.who} className={isOpen ? 'open' : ''}>
               <span className="lanes" aria-hidden="true">
@@ -128,8 +129,6 @@ function History() {
                 })}
               </span>
               <button className="commit-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : idx)}>
-                <span className="sha mono tech-only">{hash(r.who)}</span>
-                {head && <span className="ref mono">HEAD → voice</span>}
                 <span className="msg"><strong>{r.who}</strong> <span className="muted">{r.what}</span></span>
                 <span className="when mono">{r.when}</span>
               </button>
@@ -146,7 +145,7 @@ function History() {
 function Videos() {
   const [playing, setPlaying] = useState(null)
   return (
-    <div className="videos" data-reveal id="videos">
+    <div className="videos" data-reveal>
       {videos.map((v, i) => (
         <figure key={v.id} className={'card video' + (i === 0 ? ' lead' : '')}>
           <div className="frame">

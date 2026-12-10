@@ -61,7 +61,7 @@ export const experience = [
     role: 'Caregiver',
     org: 'Private family',
     place: 'Allendale, MI',
-    when: 'Aug 2025 – Present',
+    when: 'Aug 2025 – Aug 2026',
     tag: 'Care',
     points: ['Provide in-home care for a family of three young children'],
   },
@@ -164,7 +164,6 @@ export const ensembles = [
   {
     name: 'University Arts Chorale', kind: 'Choir · GVSU', where: 'Grand Valley State University', since: 'Aug 2026 – Present',
     text: "GVSU's University Arts Chorale in the Department of Music, Theatre and Dance.",
-    link: 'https://www.gvsu.edu/mtd/choral-ensembles-42.htm',
   },
   {
     name: 'Calvin Oratorio Society', kind: 'Oratorio · Calvin University', where: 'Grand Rapids, MI', who: 'Dr. Mark Stover, conductor', since: 'Aug 2023 – Present',
@@ -172,13 +171,12 @@ export const ensembles = [
     link: 'https://calvin.edu/academics/school-humanities-arts-and-social-sciences/music/ensembles/oratorio-chorus',
   },
   {
-    name: 'Heritage Voices', kind: 'Church Choir', where: 'Weekly rehearsals', who: 'Two concerts a year', since: 'Present',
+    name: 'Heritage Voices', kind: 'Church Choir', where: 'Weekly rehearsals', who: 'Two concerts a year', since: 'Until Apr 2026', past: true,
     text: 'A welcoming church choir that draws singers from across the community.',
   },
   {
     name: 'Anima Vocal Ensemble', kind: 'Vocal Ensemble · GVSU', where: 'Grand Valley State University', who: 'Dr. Charles Norris, conductor', since: 'Aug 2025 – Apr 2026', past: true,
     text: "GVSU's vocal ensemble in the Department of Music, Theatre and Dance, singing a broad choral repertoire alongside the University Arts Chorale.",
-    link: 'https://www.gvsu.edu/mtd/choral-ensembles-42.htm',
   },
 ]
 

@@ -6,7 +6,7 @@ import { profile, volunteering } from '../data.js'
 export function Volunteering() {
   return (
     <section className="section" id="volunteering" aria-labelledby="volunteering-title">
-      <SectionHead id="volunteering" num="5" kicker="Volunteering" title={<>Giving back <span className="serif">to community</span></>} />
+      <SectionHead id="volunteering" title={<>Giving back <span className="serif">to community</span></>} />
       <ul className="vol-grid" data-reveal>
         {volunteering.map((v, i) => (
           <li key={v.role + v.org} className="card vol">
@@ -32,9 +32,7 @@ export function Contact() {
   }
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <SectionHead id="contact" num="6" kicker="Contact" title={<>Say <span className="serif">hello</span></>}>
-        Open to connecting with fellow musicians and engineers, and to internships and collaborations.
-      </SectionHead>
+      <SectionHead id="contact" title={<>Say <span className="serif">hello</span></>} />
       <div className="card contact-card" data-reveal>
         <div className="avatar" aria-hidden="true">RE</div>
         <h3>{profile.name}</h3>

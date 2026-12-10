@@ -2,19 +2,11 @@ import { useState } from 'react'
 import { Icon, Sheet } from './ui.jsx'
 import { about, experience, profile, projects, repertoire, skills } from '../data.js'
 
-// Each section is also a movement, shown when the site is in Musician mode.
-const MOVEMENTS = { 1: ['I', 'Prelude'], 2: ['II', 'Allegro'], 3: ['III', 'Scherzo'], 4: ['IV', 'Adagio cantabile'], 5: ['V', 'Interlude'], 6: ['VI', 'Coda'] }
-
-export function SectionHead({ id, num, kicker, title, children }) {
-  const [roman, tempo] = MOVEMENTS[num]
+// Page heading: just the title.
+export function SectionHead({ id, title }) {
   return (
     <div className="section-head" data-reveal>
-      <p className="kicker">
-        <span className="tech-only"><span className="mono">§{num}</span> {kicker}</span>
-        <span className="music-only">{roman}. {tempo} <span className="muted">· {kicker}</span></span>
-      </p>
       <h2 id={id + '-title'}>{title}</h2>
-      {children && <p className="section-lede">{children}</p>}
     </div>
   )
 }
@@ -29,7 +21,7 @@ export function About() {
   ]
   return (
     <section className="section" id="about" aria-labelledby="about-title">
-      <SectionHead id="about" num="1" kicker="About" title={<>Behind the code <span className="serif">&amp; the score</span></>} />
+      <SectionHead id="about" title={<>Behind the code <span className="serif">&amp; the score</span></>} />
       <div className="about-grid">
         <div className="card prose" data-reveal>
           {about.map((p, i) => <p key={i}>{p}</p>)}
@@ -42,14 +34,6 @@ export function About() {
               <span className="w-note">{w.note}</span>
             </div>
           ))}
-          <div className="widget wide skills">
-            <span className="w-label">Stack</span>
-            <div className="chips">
-              {[...skills.languages, ...skills.web, ...skills.platforms, ...skills.systems].map((s) => <span key={s} className="chip">{s}</span>)}
-            </div>
-            <span className="w-label">Music</span>
-            <div className="chips">{skills.music.map((s) => <span key={s} className="chip alt">{s}</span>)}</div>
-          </div>
         </div>
       </div>
     </section>
@@ -60,9 +44,7 @@ export function Experience() {
   const [open, setOpen] = useState(0)
   return (
     <section className="section" id="experience" aria-labelledby="experience-title">
-      <SectionHead id="experience" num="2" kicker="Experience" title={<>Jobs <span className="serif">running</span></>}>
-        From IT and AI agents to training teams and running wedding receptions.
-      </SectionHead>
+      <SectionHead id="experience" title={<>Jobs <span className="serif">running</span></>} />
       <ol className="timeline" data-reveal>
         {experience.map((job, i) => {
           const isOpen = open === i
@@ -99,9 +81,7 @@ export function Projects() {
   const shown = projects.find((p) => p.id === open)
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
-      <SectionHead id="projects" num="3" kicker="Projects" title={<>Apps <span className="serif">I&rsquo;ve built</span></>}>
-        Tap an icon to open it.
-      </SectionHead>
+      <SectionHead id="projects" title={<>Apps <span className="serif">I&rsquo;ve built</span></>} />
       <div className="projects-layout" data-reveal>
         <button className="feature card" onClick={() => setOpen(featured.id)} style={{ '--c1': featured.colors[0], '--c2': featured.colors[1] }}>
           <span className="feature-icon app-icon big"><span>{featured.glyph}</span></span>
@@ -128,6 +108,24 @@ export function Projects() {
           </div>
         </div>
       </div>
+      {['Work · PRTS', 'Personal', 'Coursework'].map((kind) => (
+        <div key={kind} className="project-group" data-reveal>
+          <h3 className="group-title">{kind === 'Work · PRTS' ? 'Work at Puritan Reformed Theological Seminary' : kind}</h3>
+          <ul className="project-list">
+            {projects.filter((p) => p.kind === kind).map((p) => (
+              <li key={p.id} id={'p-' + p.id} className="card project-item" style={{ '--c1': p.colors[0], '--c2': p.colors[1] }}>
+                <span className="app-icon"><span>{p.glyph}</span></span>
+                <div>
+                  <h4>{p.name}</h4>
+                  <p>{p.blurb}</p>
+                  <div className="chips">{p.stack.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                  {p.link && <a className="text-link" href={p.link} target="_blank" rel="noreferrer">View on GitHub <Icon name="arrow" /></a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <Sheet open={!!shown} onClose={() => setOpen(null)} title={shown?.name ?? 'Project'}>
         {shown && (
           <div className="project-sheet" style={{ '--c1': shown.colors[0], '--c2': shown.colors[1] }}>

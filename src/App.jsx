@@ -5,26 +5,74 @@ import Hero from './components/Hero.jsx'
 import { About, Experience, Projects } from './components/Work.jsx'
 import Music from './components/Music.jsx'
 import { Contact, Volunteering } from './components/Contact.jsx'
-import { useReveal } from './components/ui.jsx'
+import { Icon, useReveal } from './components/ui.jsx'
+import { Link, PAGES, useRoute } from './router.jsx'
 import { profile } from './data.js'
+import { LensContext } from './lens.js'
 import './styles.css'
 
 const read = (k, fallback) => { try { return localStorage.getItem(k) ?? fallback } catch { return fallback } }
 const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* storage blocked */ } }
+const themeFor = (lens) => (lens === 'score' ? 'light' : 'dark')
+
+const BLURBS = {
+  '/about': 'Who I am, in code and in music',
+  '/experience': 'IT, AI agents, teaching and leadership',
+  '/projects': 'Sixteen apps, from coursework to work tools',
+  '/music': 'Ensembles, repertoire, teachers and videos',
+  '/volunteering': 'Teaching, service and the Messiah',
+  '/contact': 'Email, LinkedIn, GitHub and résumé',
+}
+
+// Home: the hero plus a tile for every page.
+function Home() {
+  return (
+    <>
+      <Hero />
+      <main>
+        <ul className="explore" data-reveal>
+          {PAGES.filter((p) => p.path !== '/').map((p) => (
+            <li key={p.path}>
+              <Link to={p.path} className="card explore-tile">
+                <span className="tile-icon"><Icon name={p.icon} /></span>
+                <strong>{p.label}</strong>
+                <span className="muted">{BLURBS[p.path]}</span>
+                <span className="go" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </>
+  )
+}
 
 export default function App() {
-  const [theme, setTheme] = useState(() => read('theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
-  // "Engineer" or "Musician": tints the accent and swaps the hero card.
+  const path = useRoute()
+  // "Engineer" (dark) or "Musician" (light). The switch also sets the theme;
+  // the theme button then flips light/dark on its own.
   const [lens, setLensState] = useState(() => read('lens', 'code'))
-  // Switching between Engineer and Musician restyles the whole page, so
-  // cross-fade it where the browser supports view transitions.
-  const setLens = useCallback((v) => {
-    const apply = () => { document.documentElement.dataset.lens = v; setLensState(v) }
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
-    document.startViewTransition(() => flushSync(apply))
-  }, [])
+  const [theme, setTheme] = useState(() => read('theme', themeFor(read('lens', 'code'))))
   const [palette, setPalette] = useState(false)
-  useReveal()
+  useReveal(path)
+
+  // Switching restyles the whole page, so cross-fade it where supported.
+  const setLens = useCallback((v) => {
+    const apply = () => {
+      const root = document.documentElement
+      root.dataset.lens = v
+      root.dataset.theme = themeFor(v)
+      setLensState(v)
+      setTheme(themeFor(v))
+    }
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
+    // The browser runs this once it has captured the old page; the timer is a
+    // safety net in case it never gets a frame (e.g. a background tab).
+    let done = false
+    const run = () => { if (!done) { done = true; flushSync(apply) } }
+    document.startViewTransition(run)
+    setTimeout(run, 400)
+  }, [])
 
   useEffect(() => { document.documentElement.dataset.theme = theme; save('theme', theme) }, [theme])
   useEffect(() => { document.documentElement.dataset.lens = lens; save('lens', lens) }, [lens])
@@ -35,6 +83,10 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+  useEffect(() => {
+    const page = PAGES.find((p) => p.path === path)
+    document.title = page && path !== '/' ? `${page.label} · ${profile.name}` : `${profile.name} · Software Engineer & Vocalist`
+  }, [path])
 
   const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])
   const actions = useMemo(() => [
@@ -45,25 +97,30 @@ export default function App() {
     { group: 'Actions', label: 'View as musician', icon: 'music', run: () => setLens('score') },
   ], [toggleTheme, setLens])
 
+  const page = {
+    '/': null,
+    '/about': <About />,
+    '/experience': <Experience />,
+    '/projects': <Projects />,
+    '/music': <Music />,
+    '/volunteering': <Volunteering />,
+    '/contact': <Contact />,
+  }[path]
+
   return (
-    <>
-      <a className="skip" href="#about">Skip to content</a>
-      <Nav theme={theme} toggleTheme={toggleTheme} onSearch={() => setPalette(true)} />
-      <Hero lens={lens} setLens={setLens} />
-      <main>
-        <About />
-        <Experience />
-        <Projects />
-        <Music />
-        <Volunteering />
-        <Contact />
-      </main>
+    <LensContext.Provider value={{ lens, setLens }}>
+      <a className="skip" href="#content">Skip to content</a>
+      <Nav path={path} theme={theme} toggleTheme={toggleTheme} onSearch={() => setPalette(true)} />
+      <div id="content" key={path} className="page">
+        {path === '/' ? <Home /> : <main className="page-main">{page}</main>}
+      </div>
       <footer className="footer">
         <span className="tech-only mono">~/rachelann · GVSU SWE ’28 · Music minor</span>
         <span className="music-only fine">Fine.</span>
         <span className="mono muted">built with React + Vite · deployed on Vercel · press {navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}K</span>
       </footer>
       <CommandPalette open={palette} onClose={() => setPalette(false)} actions={actions} />
-    </>
+    </LensContext.Provider>
   )
 }
+
