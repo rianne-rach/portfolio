@@ -49,6 +49,14 @@ export const experience = [
     ],
   },
   {
+    role: 'Ambassador',
+    org: 'GVSU College of Computing',
+    place: 'Allendale, MI',
+    when: 'Aug 2025 – Present',
+    tag: 'Outreach',
+    points: ['Do outreach at local schools, lead hands-on activities, and represent the College of Computing at student events and panel discussions'],
+  },
+  {
     role: 'Mentor & Tutor',
     org: 'GVSU College of Computing',
     place: 'Allendale, MI',
