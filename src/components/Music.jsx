@@ -54,14 +54,13 @@ function Repertoire() {
       .filter((p) => (type === 'All' || p.type === type) && (!needle || `${p.title} ${p.composer} ${p.credit ?? ''}`.toLowerCase().includes(needle)))
   }, [type, q])
   const terms = [...new Set(rows.map((r) => r.term))]
-  const fresh = repertoire.filter((p) => p.added).length
 
   return (
     <div className="card repertoire" data-reveal id="repertoire">
       <div className="rep-head">
         <div>
           <h3>Repertoire</h3>
-          <p className="muted small">{repertoire.length} pieces · <span className="new-dot" /> {fresh} new this term</p>
+          <p className="muted small">{repertoire.length} pieces</p>
         </div>
         <label className="search">
           <Icon name="search" />
@@ -79,7 +78,7 @@ function Repertoire() {
               <li key={p.title} className="rep-row">
                 <span className="rep-n"><span className="mono tech-only">{String(p.n).padStart(3, '0')}</span><span className="music-only serif">{p.n}.</span></span>
                 <span className="rep-main">
-                  <span className="rep-title serif" lang={p.lang}>{p.title}{p.added && <span className="badge">New</span>}</span>
+                  <span className="rep-title serif" lang={p.lang}>{p.title}</span>
                   <span className="rep-by">{p.composer}{p.dates && <span className="muted"> ({p.dates})</span>}{p.credit && <span className="muted"> · {p.credit}</span>}</span>
                 </span>
                 <span className={'pill type-' + p.type.split(' ')[0].toLowerCase()}>{p.type}</span>

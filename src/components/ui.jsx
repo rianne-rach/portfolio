@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 // Shared iOS-style pieces: icons, segmented control, switch and bottom sheet.
 
@@ -68,7 +69,7 @@ export function Sheet({ open, onClose, title, children }) {
       document.documentElement.classList.remove('sheet-open')
     }
   }, [open])
-  return (
+  return createPortal(
     <div className={'layer' + (open ? ' open' : '')} inert={!open}>
       <div className="backdrop" onClick={onClose} />
       <div ref={panel} className="sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
@@ -76,7 +77,8 @@ export function Sheet({ open, onClose, title, children }) {
         <button className="icon-btn sheet-close" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

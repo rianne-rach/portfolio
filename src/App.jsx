@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Nav, { CommandPalette } from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
+import StaffBackdrop from './components/StaffBackdrop.jsx'
 import { About, Experience, Projects } from './components/Work.jsx'
 import Music from './components/Music.jsx'
 import { Contact, Volunteering } from './components/Contact.jsx'
@@ -110,13 +111,13 @@ export default function App() {
   return (
     <LensContext.Provider value={{ lens, setLens }}>
       <a className="skip" href="#content">Skip to content</a>
+      {lens === 'score' && <StaffBackdrop />}
       <Nav path={path} theme={theme} toggleTheme={toggleTheme} onSearch={() => setPalette(true)} />
       <div id="content" key={path} className="page">
         {path === '/' ? <Home /> : <main className="page-main">{page}</main>}
       </div>
       <footer className="footer">
         <span className="tech-only mono">~/rachelann · GVSU SWE ’28 · Music minor</span>
-        <span className="music-only fine">Fine.</span>
         <span className="mono muted">built with React + Vite · deployed on Vercel · press {navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}K</span>
       </footer>
       <CommandPalette open={palette} onClose={() => setPalette(false)} actions={actions} />
