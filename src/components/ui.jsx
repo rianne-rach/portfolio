@@ -82,8 +82,8 @@ export function Sheet({ open, onClose, title, children }) {
   )
 }
 
-// Fades sections in as they scroll into view. Anything already on screen at
-// load stays visible, so the page is complete without scrolling.
+// Fades sections in as they scroll into view. Sections already on screen
+// when the page loads are never hidden.
 export function useReveal(key) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

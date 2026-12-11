@@ -38,7 +38,7 @@ export default function Nav({ path, theme, toggleTheme, onSearch }) {
   )
 }
 
-// The side panel: every page, slid in from the left.
+// Side panel listing every page.
 function SidePanel({ open, onClose, path }) {
   const panel = useRef(null)
   useEffect(() => {
@@ -76,7 +76,7 @@ function SidePanel({ open, onClose, path }) {
   )
 }
 
-// ⌘K / Ctrl-K: jump to any page or item, or run a quick action.
+// Search palette (⌘K / Ctrl-K).
 export function CommandPalette({ open, onClose, actions }) {
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Icon, Sheet } from './ui.jsx'
 import { about, experience, profile, projects, repertoire, skills } from '../data.js'
 
-// Page heading: just the title.
 export function SectionHead({ id, title }) {
   return (
     <div className="section-head" data-reveal>
@@ -12,7 +11,7 @@ export function SectionHead({ id, title }) {
 }
 
 export function About() {
-  // Widgets, iOS home-screen style: the numbers that matter at a glance.
+  // iOS-style widgets.
   const widgets = [
     { label: 'GPA', value: profile.gpa, note: 'GVSU', tone: 'rose' },
     { label: 'Class of', value: '2028', note: profile.degree.replace('B.S. ', ''), tone: 'blue' },
@@ -74,7 +73,7 @@ export function Experience() {
   )
 }
 
-// Projects are app icons on a phone home screen; tapping one opens a sheet.
+// Projects as app icons on a phone home screen. Tapping one opens a sheet.
 export function Projects() {
   const [open, setOpen] = useState(null)
   const featured = projects.find((p) => p.featured)

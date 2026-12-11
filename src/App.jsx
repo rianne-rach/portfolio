@@ -17,12 +17,12 @@ const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* storage b
 const themeFor = (lens) => (lens === 'score' ? 'light' : 'dark')
 
 const BLURBS = {
-  '/about': 'Who I am, in code and in music',
-  '/experience': 'IT, AI agents, teaching and leadership',
-  '/projects': 'Sixteen apps, from coursework to work tools',
-  '/music': 'Ensembles, repertoire, teachers and videos',
-  '/volunteering': 'Teaching, service and the Messiah',
-  '/contact': 'Email, LinkedIn, GitHub and résumé',
+  '/about': 'Background and education',
+  '/experience': 'Jobs and internship',
+  '/projects': 'Work, personal and class projects',
+  '/music': 'Ensembles, repertoire and performances',
+  '/volunteering': 'Teaching and service',
+  '/contact': 'Email, LinkedIn and résumé',
 }
 
 // Home: the hero plus a tile for every page.
@@ -50,14 +50,14 @@ function Home() {
 
 export default function App() {
   const path = useRoute()
-  // "Engineer" (dark) or "Musician" (light). The switch also sets the theme;
-  // the theme button then flips light/dark on its own.
+  // Engineer uses dark mode and Musician uses light. The theme button can
+  // still switch either one.
   const [lens, setLensState] = useState(() => read('lens', 'code'))
   const [theme, setTheme] = useState(() => read('theme', themeFor(read('lens', 'code'))))
   const [palette, setPalette] = useState(false)
   useReveal(path)
 
-  // Switching restyles the whole page, so cross-fade it where supported.
+  // Cross-fade between the two looks where the browser supports it.
   const setLens = useCallback((v) => {
     const apply = () => {
       const root = document.documentElement
@@ -67,8 +67,8 @@ export default function App() {
       setTheme(themeFor(v))
     }
     if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
-    // The browser runs this once it has captured the old page; the timer is a
-    // safety net in case it never gets a frame (e.g. a background tab).
+    // The timer applies the change anyway if the browser never runs the
+    // transition (for example in a background tab).
     let done = false
     const run = () => { if (!done) { done = true; flushSync(apply) } }
     document.startViewTransition(run)
@@ -117,8 +117,13 @@ export default function App() {
         {path === '/' ? <Home /> : <main className="page-main">{page}</main>}
       </div>
       <footer className="footer">
-        <span className="tech-only mono">~/rachelann · GVSU SWE ’28 · Music minor</span>
-        <span className="mono muted">built with React + Vite · deployed on Vercel · press {navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}K</span>
+        <Link to="/contact" className="footer-name">{profile.name}</Link>
+        <ul className="footer-links">
+          <li><a href={`mailto:${profile.email}`}><Icon name="mail" />{profile.email}</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" />LinkedIn</a></li>
+          <li><a href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a></li>
+          <li><a href={profile.resume} target="_blank" rel="noreferrer"><Icon name="doc" />Résumé</a></li>
+        </ul>
       </footer>
       <CommandPalette open={palette} onClose={() => setPalette(false)} actions={actions} />
     </LensContext.Provider>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-// A tiny path router: each page has its own URL (/projects, /music...).
-// vercel.json sends every path to index.html so deep links work.
+// Minimal router: each page has its own URL. vercel.json sends every path
+// to index.html so links to a page work.
 
 export const PAGES = [
   { path: '/', label: 'Home', icon: 'home' },

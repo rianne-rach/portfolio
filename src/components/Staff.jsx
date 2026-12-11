@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { pluck } from '../sound.js'
 
-// The hero's treble staff. Each line is a string, tuned to its note
-// (E4 G4 B4 D5 F5, bottom to top: "Every Good Boy Does Fine"). Run the pointer
-// across the lines to pluck them: the string vibrates and a note floats up.
+// The hero's treble staff. Each line is tuned to its note (E4 G4 B4 D5 F5,
+// bottom to top). Moving the pointer across a line plucks it.
 
 const LINES = [
   { note: 'F', freq: 698.46 },
@@ -51,7 +50,7 @@ export default function Staff() {
       const s = strings[i]
       const k = Math.round((x / w) * (N - 1))
       const amp = Math.min(14, 5 + strength * 9) * (Math.random() < 0.5 ? -1 : 1)
-      // A triangular pull centred where the pointer crossed.
+      // Pull the string into a triangle peaked where the pointer crossed.
       for (let j = 1; j < N - 1; j++) {
         const d = j < k ? j / Math.max(1, k) : (N - 1 - j) / Math.max(1, N - 1 - k)
         s.y[j] += amp * d

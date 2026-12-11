@@ -1,5 +1,4 @@
-// All of the site's content lives here, so updating the portfolio means
-// editing this file only.
+// Site content. Edit this file to update the portfolio.
 
 export const profile = {
   name: 'Rachelann Engelsma',
@@ -88,23 +87,22 @@ export const experience = [
   },
 ]
 
-// Projects appear as app icons on a phone home screen; `glyph` is drawn on
-// the icon. `kind` groups them: work (PRTS internship), personal, coursework.
+// `glyph` is the symbol on the app icon. `kind` sets the group on the Projects page.
 export const projects = [
   {
     id: 'practice', short: 'Practice', name: 'Practice Room', featured: true, kind: 'Personal', glyph: '♪', colors: ['#ff5c93', '#ff9f0a'],
     stack: ['React', 'Vite', 'Web Audio', 'three.js'],
-    blurb: 'A music practice app (name still to come). Tell it your instrument, pieces, daily minutes and concert date, and it builds a timed practice session every day that shifts from learning to polishing to performance as the date gets closer. It has segment alerts, a metronome, repertoire and progress tracking, and a 3-D goose on the home screen.',
+    blurb: "A music practice app I'm building. It doesn't have a name yet. You enter your instrument, pieces, daily practice time and concert date, and it plans a timed session for each day. As the concert gets closer, the sessions move from learning to polishing to performing. It also has segment alerts, a metronome, repertoire and progress tracking, and a 3-D goose on the home screen.",
     link: 'https://github.com/rianne-rach/da_capo',
   },
   {
     id: 'portals', short: 'Portals', name: 'PRTS Portals', kind: 'Work · PRTS', glyph: '⌂', colors: ['#5e5ce6', '#0a84ff'],
     stack: ['React', 'TypeScript', 'Vite', 'SharePoint', 'Microsoft Graph', 'Copilot Studio'],
-    blurb: 'Staff and student portals for the seminary from one codebase: a hero carousel, announcements editors manage in a SharePoint list, an Outlook calendar through Microsoft Graph, and a floating "Ask PRTS" AI agent.',
+    blurb: 'Staff and student portals for the seminary, built from one codebase. They have a rotating banner, announcements that editors manage in a SharePoint list, an Outlook calendar connected through Microsoft Graph, and an "Ask PRTS" AI agent.',
   },
   {
     id: 'dashboard', short: 'Dashboard', name: 'Exec Dashboard', kind: 'Work · PRTS', glyph: '▦', colors: ['#30d158', '#0a84ff'], stack: ['Data integration', 'REST APIs'],
-    blurb: "A dashboard for executive leadership that consolidates data from the seminary's core software systems into one view.",
+    blurb: "A dashboard for executive leadership that pulls data from the seminary's main software systems into one place.",
   },
   {
     id: 'adriaan', short: 'Adriaan', name: 'Ask Adriaan', kind: 'Work · PRTS', glyph: '?', colors: ['#bf5af2', '#ff5c93'], stack: ['Copilot Studio', 'Web Chat', 'HTML'],
@@ -120,15 +118,15 @@ export const projects = [
   },
   {
     id: 'staff', short: 'Staff AI', name: 'Staff Assistant', kind: 'Work · PRTS', glyph: '✦', colors: ['#0a84ff', '#30d158'], stack: ['Copilot Studio', 'HTML'],
-    blurb: 'An AI assistant for staff and faculty at the seminary. I also configured the internal AI agents and trained staff on using them.',
+    blurb: 'An AI assistant for staff and faculty at the seminary. I also set up the internal AI agents and trained staff to use them.',
   },
   {
     id: 'ttr', short: 'Ticket Ride', name: 'Ticket to Ride', kind: 'Coursework', glyph: '⇢', colors: ['#30d158', '#0a84ff'], stack: ['Python', 'Graph algorithms'],
-    blurb: "A graph-based Ticket to Ride. Dijkstra's algorithm finds the shortest path and a depth-first search finds the longest route; it scored 100% on both test cases.",
+    blurb: "A graph-based Ticket to Ride. Dijkstra's algorithm finds the shortest path and a depth-first search finds the longest route. It scored 100% on both test cases.",
   },
   {
     id: 'claude', short: 'Claude', name: 'Claude Agent', kind: 'Personal', glyph: '✳', colors: ['#d97757', '#f0b07a'], stack: ['Python', 'Anthropic API'],
-    blurb: 'An AI chatbot built on the Claude API, exploring prompt engineering, API calls and conversational design.',
+    blurb: 'A chatbot built on the Claude API, where I practiced prompt writing, API calls and conversation design.',
   },
   {
     id: 'chess', name: 'Chess', kind: 'Coursework', glyph: '♞', colors: ['#3a3a3c', '#8e8e93'], stack: ['Python'],
@@ -136,7 +134,7 @@ export const projects = [
   },
   {
     id: 'auditor', short: 'Auditor', name: 'FS Auditor', kind: 'Coursework', glyph: '⌘', colors: ['#5e5ce6', '#64d2ff'], stack: ['Python', 'Linux'],
-    blurb: 'A file system auditor that checks permissions, sizes and structure: a practical systems tool for Linux.',
+    blurb: "Checks a Linux file system's permissions, file sizes and folder structure.",
   },
   {
     id: 'shooter', short: 'Shooter', name: 'Space Shooter', kind: 'Coursework', glyph: '✧', colors: ['#1c1c3c', '#bf5af2'], stack: ['Python'],
@@ -148,15 +146,15 @@ export const projects = [
   },
   {
     id: 'poker', name: 'Poker Dice', kind: 'Coursework', glyph: '⚄', colors: ['#ff453a', '#ffd60a'], stack: ['Python', 'C'],
-    blurb: 'Simulates poker dice with scoring logic, tracking hand combinations and tallying results.',
+    blurb: 'A poker dice game that scores each hand and keeps a running tally.',
   },
   {
     id: 'lottery', short: 'Lottery', name: 'Lottery Sim', kind: 'Coursework', glyph: '%', colors: ['#ffd60a', '#30d158'], stack: ['Python', 'C'],
-    blurb: 'A lottery simulation using random number generation to explore probability and loop logic.',
+    blurb: 'A lottery simulation that uses random numbers to show probability, written with loops.',
   },
   {
     id: 'airfare', name: 'Airfare', kind: 'Coursework', glyph: '✈', colors: ['#0a84ff', '#64d2ff'], stack: ['Python', 'C'],
-    blurb: 'Calculates airfare from user input: an early exercise in input handling, conditionals and formatted output.',
+    blurb: 'Calculates airfare from what the user enters. One of my first programs, practicing input, conditionals and formatted output.',
   },
 ]
 
@@ -180,11 +178,11 @@ export const ensembles = [
   },
 ]
 
-// Newest first within each term. `added` marks pieces new since the last site.
+// Newest first.
 export const repertoire = [
-  { title: 'They Just Keep Moving the Line', composer: 'Marc Shaiman', credit: 'lyrics: Marc Shaiman & Scott Wittman', dates: 'b. 1959', type: 'Musical Theatre', term: 'Fall 2026', added: true },
-  { title: 'La chèvre du Thibet', composer: 'Francis Poulenc', credit: 'Le Bestiaire · text: Guillaume Apollinaire', dates: '1899–1963', type: 'Art Song', term: 'Fall 2026', added: true, lang: 'fr' },
-  { title: 'Loveliest of Trees', composer: 'John Duke', credit: 'text: A. E. Housman', dates: '1899–1984', type: 'Art Song', term: 'Fall 2026', added: true },
+  { title: 'They Just Keep Moving the Line', composer: 'Marc Shaiman', credit: 'lyrics: Marc Shaiman & Scott Wittman', dates: 'b. 1959', type: 'Musical Theatre', term: 'Fall 2026' },
+  { title: 'La chèvre du Thibet', composer: 'Francis Poulenc', credit: 'Le Bestiaire · text: Guillaume Apollinaire', dates: '1899–1963', type: 'Art Song', term: 'Fall 2026', lang: 'fr' },
+  { title: 'Loveliest of Trees', composer: 'John Duke', credit: 'text: A. E. Housman', dates: '1899–1984', type: 'Art Song', term: 'Fall 2026' },
   { title: 'O cessate di piagarmi', composer: 'Alessandro Scarlatti', credit: 'libretto: Nicola Minato', dates: '1660–1725', type: 'Aria', term: 'Winter 2026', lang: 'it' },
   { title: 'When I Have Heard Young Maids Complaining', composer: 'Henry Purcell', credit: 'libretto: Elkanah Settle', dates: '1659–1695', type: 'Aria', term: 'Winter 2026' },
   { title: 'This Little Rose', composer: 'William Roy', credit: 'text: Emily Dickinson', dates: '1928–2003', type: 'Art Song', term: 'Winter 2026' },
@@ -199,20 +197,20 @@ export const videos = [
   { id: 'NEneIJejfWE', title: 'Anima & Varsity Glee Club Spring Concert', note: 'Anima Vocal Ensemble · Spring 2026' },
 ]
 
-// Music study drawn as a git history: one branch per instrument, oldest first.
+// Teachers by instrument, oldest first.
 export const lessons = {
   piano: [
-    { who: 'Amy Johnson', what: 'Private lessons', when: 'Age 5', text: 'My first piano teacher: foundational technique and musicianship from the ground up.' },
+    { who: 'Amy Johnson', what: 'Private lessons', when: 'Age 5', text: 'My first piano teacher, starting when I was five.' },
     { who: 'Marie Vandenberg', what: 'Private lessons', when: 'Continuing study', text: 'Built repertoire and performance skills before a planned break.' },
     { who: 'Stella Royce Piano Camp', what: 'Summer program', when: 'Intensive', text: 'An intensive summer program in performance, theory and musicianship.' },
-    { who: 'Sonata Sonatina Festival', what: 'Festival', when: 'Annual', text: 'Performed prepared repertoire in a competitive festival setting, year after year.' },
+    { who: 'Sonata Sonatina Festival', what: 'Festival', when: 'Annual', text: 'Performed prepared pieces at this competitive festival every year.' },
     { who: 'Piano SAT', what: 'Assessment', when: 'Testing', text: 'A standardized assessment of technical and musical achievement.' },
     { who: 'Dr. Helen Marlais', what: 'Masterclass ×3', when: 'In person', text: 'Three masterclasses with the nationally recognized pedagogue and author of the Succeeding at the Piano and In Recital series.' },
     { who: 'Mei Lin Wooden', what: 'Private lessons', when: 'Returning study', text: 'Came back to piano after a break to keep advancing repertoire and technique.' },
   ],
   violin: [
     { who: 'Leanne King', what: 'Private lessons', when: 'First teacher', text: 'Foundational bowing technique, posture and early repertoire.' },
-    { who: 'Lucy Spinner', what: 'Private lessons', when: '5 years total', text: 'Advanced technique; recitals and school orchestra across five years of study.' },
+    { who: 'Lucy Spinner', what: 'Private lessons', when: '5 years total', text: 'Continued violin with recitals and the school orchestra, for five years of study in total.' },
   ],
   voice: [
     { who: 'Dr. Kathryn Stieler', what: 'Applied voice', when: 'Aug 2025 – Present', text: "Applied voice at GVSU's Department of Music, Theatre and Dance, after auditioning in August 2025." },
@@ -224,7 +222,7 @@ export const lessons = {
 export const volunteering = [
   { role: 'Sunday School Teacher', org: 'Heritage Hill', when: 'Jul 2025 – Present', text: 'Plan and teach weekly classes for young students.' },
   { role: 'Board Member', org: "Dean's Student Advisory Council", when: 'Aug 2025 – May 2026', text: 'Represent students to the College of Computing and give feedback on its initiatives.' },
-  { role: 'Chorister', org: 'Calvin Oratorio Society: Messiah', when: 'Aug 2023 – Present', text: "Sing Handel's Messiah every December with a 100-year-old community tradition." },
-  { role: 'Camp Leader', org: 'Heritage Youth Camp', when: 'May – Jul 2025', text: 'Led activities and supported campers through a summer of community and mentorship.' },
+  { role: 'Chorister', org: 'Calvin Oratorio Society: Messiah', when: 'Aug 2023 – Present', text: "Sing Handel's Messiah every December." },
+  { role: 'Camp Leader', org: 'Heritage Youth Camp', when: 'May – Jul 2025', text: 'Led activities and looked after campers at a summer youth camp.' },
   { role: 'Teacher Placement', org: 'Burton Elementary School', when: 'Jan – Apr 2025', text: 'Supported classroom instruction and worked directly with students.' },
 ]

@@ -1,6 +1,5 @@
-// Plucked-string sound for the hero staff (Karplus-Strong): a burst of noise
-// fed through a short, slightly damped delay line rings like a string.
-// Sound is off until the visitor switches it on.
+// Plucked-string sound for the hero staff, using Karplus-Strong synthesis
+// (noise fed through a short, damped delay line). Off until switched on.
 
 let ctx = null
 let on = false

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// Musician mode background: a few faint staves drift across the page like
-// slow water, and bend gently away from the pointer as it passes.
+// Musician mode background: faint staves that drift slowly and bend away
+// from the pointer.
 
 export default function StaffBackdrop() {
   const canvas = useRef(null)
@@ -32,7 +32,7 @@ export default function StaffBackdrop() {
     let raf
     const frame = (now) => {
       const t = now / 1000
-      // The pointer's influence trails behind it, so the ripple feels fluid.
+      // Ease toward the pointer so the bend lags slightly behind it.
       pointer.sx += (pointer.x - pointer.sx) * 0.08
       pointer.sy += (pointer.y - pointer.sy) * 0.08
       ctx.clearRect(0, 0, w, h)

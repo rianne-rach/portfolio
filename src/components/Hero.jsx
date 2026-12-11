@@ -6,7 +6,7 @@ import { profile, repertoire, ensembles } from '../data.js'
 import { setSound } from '../sound.js'
 import { Link } from '../router.jsx'
 
-// profile.json, as tokens so it can be syntax-coloured while it types out.
+// profile.json split into tokens so it can be colored as it types out.
 const CODE = [
   [['p', '{']],
   [['k', '  "name"'], ['p', ': '], ['s', `"${profile.name}"`], ['p', ',']],
@@ -98,7 +98,7 @@ export default function Hero() {
           </h1>
           <p className="hero-tag">{profile.tagline} <span className="muted">{profile.lede}</span></p>
           <div className="hero-actions">
-            <Link className="btn primary" to="/projects">See my work</Link>
+            <Link className="btn primary" to={lens === 'score' ? '/music' : '/projects'}>See my work</Link>
             <a className="btn" href={profile.resume} target="_blank" rel="noreferrer"><Icon name="doc" />Résumé</a>
           </div>
           <div className="lens">
