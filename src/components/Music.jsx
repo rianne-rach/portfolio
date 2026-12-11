@@ -105,7 +105,6 @@ function History() {
       <div className="rep-head">
         <div>
           <h3>Music education</h3>
-          <p className="muted small"><span className="mono tech-only">$ git log --graph --all</span><span className="music-only serif">Teachers and programs, oldest first</span></p>
         </div>
         <ul className="legend">
           {BRANCHES.map(([b, tone]) => <li key={b} className={tone}><i />{b}</li>)}
@@ -136,7 +135,6 @@ function History() {
           )
         })}
       </ol>
-      <p className="muted small foot"><span className="mono tech-only">Years of commits. Still compiling.</span></p>
     </div>
   )
 }

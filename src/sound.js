@@ -5,12 +5,14 @@ let ctx = null
 let on = false
 const cache = new Map()
 
+// Turning sound off suspends the audio context, which also silences any
+// note that is still ringing.
 export function setSound(value) {
   on = value
   if (on) {
     ctx ??= new (window.AudioContext || window.webkitAudioContext)()
     ctx.resume()
-  }
+  } else ctx?.suspend()
 }
 export const soundOn = () => on
 

@@ -3,7 +3,7 @@ import { LensContext } from '../lens.js'
 import Staff from './Staff.jsx'
 import { Icon, Segmented, Toggle } from './ui.jsx'
 import { profile, repertoire, ensembles } from '../data.js'
-import { setSound } from '../sound.js'
+import { setSound, soundOn } from '../sound.js'
 import { Link } from '../router.jsx'
 
 // profile.json split into tokens so it can be colored as it types out.
@@ -84,7 +84,8 @@ function ProgramCard() {
 
 export default function Hero() {
   const { lens, setLens } = useContext(LensContext)
-  const [sound, setSoundState] = useState(false)
+  // Start from the sound engine's actual state so the switch always matches it.
+  const [sound, setSoundState] = useState(soundOn)
   const toggleSound = (v) => { setSound(v); setSoundState(v) }
 
   return (

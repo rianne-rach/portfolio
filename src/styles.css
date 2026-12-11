@@ -285,7 +285,6 @@ a.ensemble:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift) }
 .when { font-size: 12.5px; color: var(--muted); white-space: nowrap }
 .commit-body { grid-column: 2; padding: 0 0 14px; color: color-mix(in srgb, var(--ink) 82%, var(--muted)); font-size: 15.5px; max-width: 64ch; animation: open .3s ease }
 @keyframes open { from { opacity: 0; transform: translateY(-4px) } }
-.foot { margin-top: 12px }
 
 .videos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 16px; margin-top: 20px }
 .video { margin: 0; overflow: hidden }
