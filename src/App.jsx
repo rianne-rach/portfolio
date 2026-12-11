@@ -86,7 +86,7 @@ export default function App() {
   }, [])
   useEffect(() => {
     const page = PAGES.find((p) => p.path === path)
-    document.title = page && path !== '/' ? `${page.label} · ${profile.name}` : `${profile.name} · Software Engineer & Vocalist`
+    document.title = page && path !== '/' ? `${page.label} · ${profile.name}` : `${profile.name} · Software Engineer & Musician`
   }, [path])
 
   const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])

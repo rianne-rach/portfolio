@@ -1,6 +1,6 @@
 # Rachelann Engelsma — portfolio
 
-Software engineer × classical vocalist. A React + Vite site with an iOS feel.
+Software engineer × musician. A React + Vite site with an iOS feel.
 
 ## Run it
 

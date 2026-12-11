@@ -92,7 +92,7 @@ export default function Hero() {
     <header className="hero">
       <div className="hero-grid">
         <div className="hero-copy">
-          {lens === 'code' && <p className="eyebrow mono">// software engineer × classical vocalist</p>}
+          {lens === 'code' && <p className="eyebrow mono">// software engineer × musician</p>}
           <h1 className="hero-name">
             <span>{profile.first}</span>
             <span className="serif">{profile.last}</span>
