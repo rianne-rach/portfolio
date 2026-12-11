@@ -21,8 +21,8 @@ export const profile = {
 
 export const about = [
   "I'm Rachelann, a Software Engineering student at Grand Valley State University focusing on Intelligent Systems, with a minor in voice. I love two very different kinds of systems: the ones you build in code, and the ones composers spent centuries perfecting on the page.",
-  'I started piano at five, long before I wrote a line of code. Music has been the constant through theory classes, ensemble rehearsals and competition stages. I began formal voice study in August 2025 after auditioning at GVSU, proof that it\'s never too late to add a new language to your stack.',
-  "I believe in exploring boldly and failing loudly. Whether I'm debugging a program or preparing a Baroque aria, I'm drawn to the same thing: understanding why something works the way it does, and then making it better.",
+  'I started piano at five, long before I wrote a line of code. Music has been the constant through private lessons, ensemble rehearsals and competition stages. I began formal voice study in August 2025 after auditioning at GVSU, proof that it\'s never too late to add a new language to your stack.',
+  "I believe in exploring boldly and failing loudly. Whether I'm debugging a program or preparing a new piece, I'm drawn to the same thing: understanding why something works the way it does, and then making it better.",
 ]
 
 export const skills = {
